@@ -449,7 +449,7 @@ runpy.run_path(sys.argv[0], run_name="__main__")
         expected = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.autocrlf",
                     "GIT_CONFIG_VALUE_0": "false"}
         for job in workflow["jobs"].values():
-            for step in job["steps"]:
+            for step in job.get("steps", []):  # the reusable signer job has none
                 if step.get("uses", "").startswith("actions/checkout@"):
                     inherited = {**workflow["env"], **job.get("env", {}), **step.get("env", {})}
                     self.assertEqual({key: inherited[key] for key in expected}, expected)

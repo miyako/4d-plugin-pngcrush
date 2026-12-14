@@ -59,7 +59,8 @@ class WindowsTests(Fixture):
             "PATH": str(self.tools), "HOME": str(self.root),
             "SystemRoot": str(self.root / "system"), "WINDOWS_LOG": str(self.log),
             "PRODUCT_NAME": "Pngcrush",
-            "BASE_DIR": "test", "GITHUB_SHA": "a" * 40,
+            "BASE_DIR": "test", "GITHUB_SHA": "a" * 40, "GITHUB_REF": "refs/heads/main",
+            "GITHUB_EVENT_NAME": "workflow_dispatch",
             "GH_TOKEN": "offline-only", "GITHUB_REPOSITORY": "miyako/4d-plugin-pngcrush",
             "PYTHONDONTWRITEBYTECODE": "1", "POWERSHELL_TELEMETRY_OPTOUT": "1",
             "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
@@ -249,7 +250,7 @@ class WindowsTests(Fixture):
             elif step.get("uses", "").startswith("actions/upload-artifact@"):
                 upload_seen = True
                 self.assertTrue(build_seen)
-                self.assertEqual(step["with"]["path"].rstrip("/"), "winbin")
+                self.assertEqual(step["with"]["path"], "winbin/" + OUTPUT.name)
                 self.assertEqual(step["with"]["if-no-files-found"], "error")
         return True, build_seen, upload_seen, None
 
